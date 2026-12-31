@@ -23,6 +23,7 @@ export default [
 		route("career/:jobId/success", "routes/career/$jobId.success.tsx"),
 		route("terms", "routes/terms/index.tsx"),
 		route("privacy", "routes/privacy/index.tsx"),
+		route("civitrek/privacy", "routes/civitrek/privacy.tsx"),
 		route("page/:slug", "routes/page/$slug.tsx"),
 	]),
 	route("console", "layouts/ConsoleLayout.tsx", []),
