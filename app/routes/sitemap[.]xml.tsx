@@ -24,6 +24,7 @@ const STATIC_URLS: Array<{
 	{ loc: `${BASE}/intelligence`, changefreq: "monthly", priority: "0.8" },
 	{ loc: `${BASE}/terms`, changefreq: "monthly", priority: "0.5" },
 	{ loc: `${BASE}/privacy`, changefreq: "monthly", priority: "0.5" },
+	{ loc: `${BASE}/civitrek/privacy`, changefreq: "monthly", priority: "0.5" },
 ];
 
 function urlNode(

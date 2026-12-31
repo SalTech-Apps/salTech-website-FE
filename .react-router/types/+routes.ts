@@ -63,6 +63,9 @@ type Pages = {
   "/privacy": {
     params: {};
   };
+  "/civitrek/privacy": {
+    params: {};
+  };
   "/page/:slug": {
     params: {
       "slug": string;
@@ -76,7 +79,7 @@ type Pages = {
 type RouteFiles = {
   "root.tsx": {
     id: "root";
-    page: "/" | "/favicon.ico" | "/api/health" | "/sitemap.xml" | "/sw.js" | "/services" | "/case-studies" | "/about" | "/contact" | "/health" | "/projects" | "/career" | "/career/:jobId" | "/career/:jobId/success" | "/terms" | "/privacy" | "/page/:slug" | "/console";
+    page: "/" | "/favicon.ico" | "/api/health" | "/sitemap.xml" | "/sw.js" | "/services" | "/case-studies" | "/about" | "/contact" | "/health" | "/projects" | "/career" | "/career/:jobId" | "/career/:jobId/success" | "/terms" | "/privacy" | "/civitrek/privacy" | "/page/:slug" | "/console";
   };
   "routes/favicon[.]ico.tsx": {
     id: "routes/favicon[.]ico";
@@ -96,7 +99,7 @@ type RouteFiles = {
   };
   "layouts/MainLayout.tsx": {
     id: "layouts/MainLayout";
-    page: "/" | "/services" | "/case-studies" | "/about" | "/contact" | "/health" | "/projects" | "/career" | "/career/:jobId" | "/career/:jobId/success" | "/terms" | "/privacy" | "/page/:slug";
+    page: "/" | "/services" | "/case-studies" | "/about" | "/contact" | "/health" | "/projects" | "/career" | "/career/:jobId" | "/career/:jobId/success" | "/terms" | "/privacy" | "/civitrek/privacy" | "/page/:slug";
   };
   "routes/home/index.tsx": {
     id: "routes/home/index";
@@ -146,6 +149,10 @@ type RouteFiles = {
     id: "routes/privacy/index";
     page: "/privacy";
   };
+  "routes/civitrek/privacy.tsx": {
+    id: "routes/civitrek/privacy";
+    page: "/civitrek/privacy";
+  };
   "routes/page/$slug.tsx": {
     id: "routes/page/$slug";
     page: "/page/:slug";
@@ -175,6 +182,7 @@ type RouteModules = {
   "routes/career/$jobId.success": typeof import("./app/routes/career/$jobId.success.tsx");
   "routes/terms/index": typeof import("./app/routes/terms/index.tsx");
   "routes/privacy/index": typeof import("./app/routes/privacy/index.tsx");
+  "routes/civitrek/privacy": typeof import("./app/routes/civitrek/privacy.tsx");
   "routes/page/$slug": typeof import("./app/routes/page/$slug.tsx");
   "layouts/ConsoleLayout": typeof import("./app/layouts/ConsoleLayout.tsx");
 };
