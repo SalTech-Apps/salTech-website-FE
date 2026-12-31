@@ -31,13 +31,20 @@ function saltechApiDevPlugin(): Plugin {
 }
 
 // https://vite.dev/config/
-export default defineConfig({
+export default defineConfig(({ command }) => ({
   plugins: [saltechApiDevPlugin(), reactRouter(), tailwindcss()],
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./app"),
     },
     dedupe: ["react", "react-dom", "react-router", "react-router-dom"],
+  },
+  ssr: {
+    // Vercel's runtime turns off two Node.js features (require(esm) and ES
+    // module syntax detection) that some packages need, so loading them from
+    // node_modules crashes every page. Put all of them in the server bundle.
+    // Builds only: the dev server can't inline CommonJS packages like React.
+    noExternal: command === "build" ? true : undefined,
   },
   server: {
     port: 8080,
@@ -56,4 +63,4 @@ export default defineConfig({
   define: {
     global: "globalThis",
   },
-});
+}));
