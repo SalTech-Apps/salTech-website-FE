@@ -39,6 +39,12 @@ export default defineConfig({
     },
     dedupe: ["react", "react-dom", "react-router", "react-router-dom"],
   },
+  ssr: {
+    // Vercel's file tracing packs only the entry of react-router-dom behind the
+    // "module-sync" export condition, but its runtime loads the other one, so
+    // every page crashes with ERR_MODULE_NOT_FOUND. Bundling avoids the lookup.
+    noExternal: ["react-router-dom"],
+  },
   server: {
     port: 8080,
     strictPort: true,
